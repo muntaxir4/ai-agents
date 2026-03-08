@@ -1,16 +1,8 @@
-from dotenv import load_dotenv
-
-load_dotenv()
-from os import getenv
-from langchain_openai import ChatOpenAI
 from typing import Annotated
 from typing_extensions import TypedDict
 from langgraph.graph import StateGraph, START, END
 from langgraph.graph.message import add_messages
-
-OPENAI_BASE_URL = getenv("OPENAI_BASE_URL", "https://api.openai.com/v1")
-# Define the llm
-llm = ChatOpenAI(model="gpt-4.1", base_url=OPENAI_BASE_URL)
+from llm import llm
 
 
 # Define the State
@@ -54,8 +46,8 @@ def stream_graph(user_input: str):
     for event in graph.stream({"messages": [("user", user_input)]}):
 
         # Retrieve and print the chatbot node responses
-        for item in event.values():
-            print("Agent:", item["messages"])
+        for value in event.values():
+            print("Agent:", value["messages"][-1].content, "\n")
 
 
 # Define the user query and run the chatbot
